@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写真とカメラのお話 — One camera, two visions.</title>
+  <!-- Google Fonts: 欧文セリフ体(Cormorant Garamond) + 日本語明朝・ゴシック -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ベースリセット */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #fbfbfa;
+      color: #1f1f1f;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      font-weight: 300;
+      font-size: 13.5px;
+      line-height: 1.85;
+      letter-spacing: 0.06em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 全体コンテナ（スマホ最適化） */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+      background-color: #fbfbfa;
+    }
+
+    /* タイポグラフィ設定 */
+    .serif {
+      font-family: 'Noto Serif JP', Georgia, "Yu Mincho", serif;
+      font-weight: 400;
+    }
+
+    /* ギャラリー・写真集風の洗練された欧文フォント */
+    .en-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.08em;
+    }
+
+    /* ヘッダー */
+    header {
+      margin-bottom: 28px;
+    }
+
+    .top-label {
+      font-size: 13px;
+      color: #7e7b75;
+      letter-spacing: 0.14em;
+      margin-bottom: 8px;
+    }
+
+    .main-title {
+      font-size: 18px;
+      font-weight: 400;
+      color: #1f1f1f;
+      margin-bottom: 4px;
+      letter-spacing: 0.1em;
+    }
+
+    .event-info {
+      font-size: 13px;
+      color: #7e7b75;
+      letter-spacing: 0.12em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .event-info .divider {
+      color: #d0cdc7;
+    }
+
+    /* メイン画像 */
+    .hero-image-wrapper {
+      margin-bottom: 44px;
+    }
+
+    .hero-image {
+      width: 60%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* 各セクション共通 */
+    section {
+      margin-bottom: 52px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: #7e7b75;
+      letter-spacing: 0.2em;
+      border-bottom: 1px solid #e4e2dd;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    /* タイムテーブル */
+    .timetable-list {
+      list-style: none;
+    }
+
+    .timetable-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 11px 0;
+      border-bottom: 1px solid #f0eee9;
+      font-size: 13px;
+    }
+
+    .timetable-item:last-child {
+      border-bottom: none;
+    }
+
+    .time {
+      font-size: 14.5px;
+      font-weight: 400;
+      color: #6e6b65;
+      width: 115px;
+      flex-shrink: 0;
+      letter-spacing: 0.06em;
+    }
+
+    .event-name {
+      flex-grow: 1;
+      color: #1f1f1f;
+    }
+
+    /* プロフィール（横並び2カラム） */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .profile-col h3 {
+      font-size: 19px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      letter-spacing: 0.1em;
+    }
+
+    .profile-meta {
+      list-style: none;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .profile-meta li {
+      margin-bottom: 8px;
+    }
+
+    .meta-label {
+      font-size: 10px;
+      color: #7e7b75;
+      display: block;
+      margin-bottom: 1px;
+      letter-spacing: 0.08em;
+    }
+
+    /* Q&A セクション */
+    .qa-header {
+      margin-bottom: 24px;
+    }
+
+    .qa-main-title {
+      font-size: 19px;
+      font-style: italic;
+      font-weight: 400;
+      color: #1f1f1f;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .qa-subtitle {
+      font-size: 11px;
+      color: #7e7b75;
+      letter-spacing: 0.08em;
+    }
+
+    .qa-item {
+      padding: 22px 0;
+      border-bottom: 1px solid #e4e2dd;
+    }
+
+    .qa-item:first-of-type {
+      border-top: 1px solid #e4e2dd;
+    }
+
+    /* Q10から皆様の質問への導入ブロック */
+    .qa-divider {
+      padding: 28px 0 24px;
+      border-bottom: 1px solid #e4e2dd;
+      color: #55514b;
+      font-size: 13px;
+      line-height: 1.85;
+      letter-spacing: 0.08em;
+    }
+
+    /* 動的に追加された質問のフェードインアニメーション */
+    .qa-item.is-new {
+      animation: fadeInSlide 0.6s ease forwards;
+    }
+
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .qa-question {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1f1f1f;
+      margin-bottom: 14px;
+      line-height: 1.6;
+      letter-spacing: 0.06em;
+    }
+
+    .qa-num {
+      font-size: 16px;
+      font-weight: 600;
+      margin-right: 4px;
+      color: #55514b;
+    }
+
+    .qa-answer {
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      line-height: 1.75;
+    }
+
+    .qa-answer:last-child {
+      margin-bottom: 0;
+    }
+
+    .responder-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #3a3835;
+      display: block;
+      margin-bottom: 2px;
+      letter-spacing: 0.1em;
+    }
+
+    .qa-pending {
+      font-size: 12px;
+      color: #7e7b75;
+      font-style: italic;
+      letter-spacing: 0.06em;
+    }
+
+    /* アンケートフォームセクション */
+    .question-form-box {
+      background-color: #f4f3ef;
+      padding: 28px 22px;
+      border: 1px solid #e4e2dd;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13.5px;
+      color: #1f1f1f;
+      margin-bottom: 14px;
+      line-height: 1.7;
+      letter-spacing: 0.06em;
+    }
+
+    .form-textarea {
+      width: 100%;
+      min-height: 96px;
+      padding: 12px 14px;
+      background-color: #fbfbfa;
+      border: 1px solid #d5d2cc;
+      color: #1f1f1f;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.75;
+      letter-spacing: 0.05em;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .form-textarea:focus {
+      border-color: #7e7b75;
+    }
+
+    .form-textarea::placeholder {
+      color: #a8a49c;
+    }
+
+    .form-actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .form-status {
+      font-size: 11.5px;
+      color: #6e6b65;
+      letter-spacing: 0.05em;
+    }
+
+    .submit-btn {
+      background-color: #1f1f1f;
+      color: #fbfbfa;
+      border: 1px solid #1f1f1f;
+      padding: 10px 24px;
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      background-color: transparent;
+      color: #1f1f1f;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* フッター */
+    footer {
+      text-align: center;
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid #e4e2dd;
+    }
+
+    .footer-title {
+      font-size: 13px;
+      color: #3a3835;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: #7e7b75;
+      letter-spacing: 0.1em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- ヘッダー -->
+    <header>
+      <div class="top-label en-serif">Air — Things I Carried Home</div>
+      <h1 class="main-title serif">写真とカメラのお話 ~One camera, two visions.~</h1>
+      <div class="event-info en-serif">
+        <span>DEC 19</span>
+        <span class="divider">|</span>
+        <span>7:00 PM – 9:00 PM</span>
+        <span class="divider">|</span>
+        <span>cafe156</span>
+      </div>
+    </header>
+
+    <!-- メインビジュアル -->
+    <div class="hero-image-wrapper">
+      <img src="img/S__135651330.jpg" alt="sony α7c" class="hero-image">
+    </div>
+
+    <!-- タイムテーブル -->
+    <section>
+      <h2 class="section-title en-serif">Timetable</h2>
+      <ul class="timetable-list">
+        <li class="timetable-item">
+          <span class="time en-serif">19:00 – 19:10</span>
+          <span class="event-name serif">開始の挨拶</span>
+        </li>
+        <li class="timetable-item">
+          <span class="time en-serif">19:10 – 20:45</span>
+          <span class="event-name serif">写真とカメラのお話</span>
+        </li>
+        <li class="timetable-item">
+          <span class="time en-serif">20:45 – 21:00</span>
+          <span class="event-name serif">終わりの挨拶</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- プロフィール（2カラム横並び） -->
+    <section>
+      <h2 class="section-title en-serif">Profile</h2>
+      <div class="profile-grid">
+        <!-- Yuko -->
+        <div class="profile-col">
+          <h3 class="en-serif">Yuko</h3>
+          <ul class="profile-meta">
+            <li>
+              <span class="meta-label">撮影ジャンル</span>
+              風景、スナップ
+            </li>
+            <li>
+              <span class="meta-label">カメラ歴</span>
+              10年くらい…
+            </li>
+            <li>
+              <span class="meta-label">好きな写真家</span>
+              在本彌生・今村圭佑
+            </li>
+            <li>
+              <span class="meta-label">他の趣味</span>
+              旅
+            </li>
+          </ul>
+        </div>
+
+        <!-- Kosuke -->
+        <div class="profile-col">
+          <h3 class="en-serif">Kosuke</h3>
+          <ul class="profile-meta">
+            <li>
+              <span class="meta-label">撮影ジャンル</span>
+              風景、スナップ、ポートレート
+            </li>
+            <li>
+              <span class="meta-label">カメラ歴</span>
+              7年くらい…
+            </li>
+            <li>
+              <span class="meta-label">好きな写真家</span>
+              澤村洋兵
+            </li>
+            <li>
+              <span class="meta-label">他の趣味</span>
+              車、料理、コーヒーなど
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Q&A 10の質問（＋動的に追加されるQ11以降） -->
+    <section id="qa-section">
+      <div class="qa-header">
+        <h2 class="qa-main-title serif">One camera, two visions.</h2>
+        <p class="qa-subtitle serif">2人に聞いた10の質問+皆さんが聞きたいこと</p>
+      </div>
+
+      <div id="qa-list">
+        <!-- Q1 -->
+        <div class="qa-item">
+          <h4 class="qa-question serif"><span class="qa-num en-serif">Q1.</span> どんな時にカメラを持ち出す？</h4>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Yuko</span>
+            旅へ出る時。
+          </div>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Kosuke</span>
+            土日にドライブするときは基本的に持ち運びます。よく行くカフェとかスタバに本を読みに行く時だけ置いていきます。
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="qa-item">
+          <h4 class="qa-question serif"><span class="qa-num en-serif">Q2.</span> 普段使用しているカメラ、レンズのこだわりは？</h4>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Yuko</span>
+            身軽でいられること。
+          </div>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Kosuke</span>
+            なるべく安く買うこと(笑)
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="qa-item">
+          <h4 class="qa-question serif"><span class="qa-num en-serif">Q3.</span> 展示作品の中で特にお気に入りは？</h4>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Yuko</span>
+            女の子の写真。一緒に過ごした時間も含めて、好きな一枚です。
+          </div>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Kosuke</span>
+            展示のキャンバスプリント作品だと、No.5の碁盤が好きです。解説コメントは圧倒的にNo.12の鎹です。
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="qa-item">
+          <h4 class="qa-question serif"><span class="qa-num en-serif">Q4.</span> 写真、カメラをやってて感じるメリットは？</h4>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Yuko</span>
+            日常に溢れる色や光の美しさ季節の移ろいを楽しめること。自分自身の感性に出会えること。
+          </div>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Kosuke</span>
+            写真を通して、人との繋がりを保つことができること。季節を感じられること。
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="qa-item">
+          <h4 class="qa-question serif"><span class="qa-num en-serif">Q5.</span> 写真、カメラをやってて感じるデメリットは？</h4>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Yuko</span>
+            荷物が多くなること。撮影後の作業…
+          </div>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Kosuke</span>
+            花火の音が聞こえた時にカメラや三脚を持ってないと疼くこと(笑)
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="qa-item">
+          <h4 class="qa-question serif"><span class="qa-num en-serif">Q6.</span> 写真、カメラをやり始めてからの見え方の変化は？</h4>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Yuko</span>
+            自然のリズムや、その時々の空気に敏感になり、何気ない日常の中にも一期一会の美しさを感じるようになりました。完璧ではないものにも惹かれるようになりました。お天気はコントロールできない。笑
+          </div>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Kosuke</span>
+            小さな幸せを自分で感じられるようになったと思います。
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="qa-item">
+          <h4 class="qa-question serif"><span class="qa-num en-serif">Q7.</span> 写真活動のために撮影以外でやっていることは？</h4>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Yuko</span>
+            その土地やそこに暮らす人を深く知ること。さまざまな事に好奇心を持つこと。
+          </div>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Kosuke</span>
+            意識してやることは特にないです。強いていうならたまに技術をネットや本から学ぶくらいです。ただ、他の趣味などを色々やることで受ける感性が写真に活きている部分は少なからずあります。
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="qa-item">
+          <h4 class="qa-question serif"><span class="qa-num en-serif">Q8.</span> 写真を撮る上で大事にしてることは？</h4>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Yuko</span>
+            一瞬、一瞬。
+          </div>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Kosuke</span>
+            楽しむこと。できた作品を見て「天才じゃん」と自画自賛して気持ちよくなること(笑)
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="qa-item">
+          <h4 class="qa-question serif"><span class="qa-num en-serif">Q9.</span> 自分の写真で届けたいことは？</h4>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Yuko</span>
+            それぞれに暮らしがあり、それぞれに美しさがあるということ。見てくださる方にとって、何かを感じる小さなきっかけになれたら嬉しいです。
+          </div>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Kosuke</span>
+            写真そのものへのメッセージ性はそこまで考えておらず、それぞれパッと見て思ったことを感じてほしいです。それよりも写真を僕が撮れることを身内の人に役立てて欲しいなという意味で、自分の趣味を写真に限らず届けていきたいです。
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="qa-item">
+          <h4 class="qa-question serif"><span class="qa-num en-serif">Q10.</span> 「写真」を一言で表すと？</h4>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Yuko</span>
+            撮る人の眼差し。
+          </div>
+          <div class="qa-answer">
+            <span class="responder-name en-serif">Kosuke</span>
+            記憶より具体で映像より曖昧なもの。僕にとって、鮮明なようで余白がある、いい意味で中途半端な所が写真の魅力です。
+          </div>
+        </div>
+
+        <!-- Q11以降への導入 -->
+        <div class="qa-divider serif" id="qa-audience-intro">
+          <p>ここからは、皆様からの質問です。</p>
+          <p>気になることをどんどん質問してください。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- アンケートフォーム -->
+    <section id="question-form-section">
+      <h2 class="section-title en-serif">Ask a Question</h2>
+      <div class="question-form-box">
+        <form id="question-form">
+          <label for="user-question" class="form-label serif">
+            写真とカメラのお話で質問したいことはありますか？
+          </label>
+          <textarea
+            id="user-question"
+            class="form-textarea"
+            placeholder="例：初めて買う単焦点レンズのおすすめは？ / 編集ソフトは何を使っていますか？"
+            required
+          ></textarea>
+          <div class="form-actions">
+            <span id="form-status" class="form-status serif"></span>
+            <button type="submit" id="submit-btn" class="submit-btn serif">質問を送る</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+      <p class="footer-title serif">写真とカメラのお話 ~One camera, two visions.~</p>
+      <p class="footer-copy en-serif">© Kosuke. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyoe9iukH_t99S7je4AcIkV3T8qQxUCB2jLvhWAhDD8mV77ff-OBS-SAwuP0Oq82Y1E/exec";
+      const POLL_INTERVAL_MS = 10000; // 10秒ごとに他端末の投稿をチェック
+
+      const form = document.getElementById('question-form');
+      const textarea = document.getElementById('user-question');
+      const qaList = document.getElementById('qa-list');
+      const formStatus = document.getElementById('form-status');
+      const submitBtn = document.getElementById('submit-btn');
+
+      // すでに画面に追加済みの追加質問リスト（Q11以降）
+      let renderedQuestions = [];
+      let isSyncing = false;
+      let pendingResync = false;
+
+      function createQuestionElement(questionText, questionNumber, isNew = false) {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = isNew ? 'qa-item is-new dynamic-qa-item' : 'qa-item dynamic-qa-item';
+
+        const questionHeading = document.createElement('h4');
+        questionHeading.className = 'qa-question serif';
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'qa-num en-serif';
+        numSpan.textContent = `Q${questionNumber}.`;
+
+        questionHeading.appendChild(numSpan);
+        questionHeading.appendChild(document.createTextNode(` ${questionText}`));
+
+        const answerDiv = document.createElement('div');
+        answerDiv.className = 'qa-answer qa-pending serif';
+        answerDiv.textContent = '当日のトークでお答えします。';
+
+        itemDiv.appendChild(questionHeading);
+        itemDiv.appendChild(answerDiv);
+        return itemDiv;
+      }
+
+      // スプレッドシートの最新一覧と画面を同期（Q11, Q12, Q13...と昇順に追加）
+      async function syncQuestions({ animateNew = false, scrollToLastNew = false } = {}) {
+        if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.startsWith('ここに')) return null;
+
+        if (isSyncing) {
+          pendingResync = true;
+          return null;
+        }
+
+        isSyncing = true;
+        let lastAddedEl = null;
+
+        try {
+          const separator = GAS_WEB_APP_URL.includes('?') ? '&' : '?';
+          const url = `${GAS_WEB_APP_URL}${separator}_t=${Date.now()}`;
+          const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+          const data = await res.json();
+          if (!Array.isArray(data.questions)) return null;
+
+          const serverQuestions = data.questions
+            .map((item) => (item && typeof item.question === 'string' ? item.question.trim() : ''))
+            .filter(Boolean);
+
+          const isPrefixMatch = renderedQuestions.every((q, idx) => serverQuestions[idx] === q);
+          if (!isPrefixMatch) {
+            qaList.querySelectorAll('.dynamic-qa-item').forEach((el) => el.remove());
+            renderedQuestions = [];
+          }
+
+          for (let i = renderedQuestions.length; i < serverQuestions.length; i++) {
+            const nextNumber = 10 + i + 1;
+            const el = createQuestionElement(serverQuestions[i], nextNumber, animateNew);
+            qaList.appendChild(el);
+            renderedQuestions.push(serverQuestions[i]);
+            lastAddedEl = el;
+          }
+
+          if (scrollToLastNew && lastAddedEl) {
+            lastAddedEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+
+          return lastAddedEl;
+        } catch (err) {
+          console.error('質問の同期エラー:', err);
+          return null;
+        } finally {
+          isSyncing = false;
+          if (pendingResync) {
+            pendingResync = false;
+            syncQuestions({ animateNew: true, scrollToLastNew: false });
+          }
+        }
+      }
+
+      // 初回読み込み
+      syncQuestions({ animateNew: false, scrollToLastNew: false });
+
+      // 10秒おきに他端末の更新を自動取得
+      setInterval(() => {
+        if (!document.hidden) {
+          syncQuestions({ animateNew: true, scrollToLastNew: false });
+        }
+      }, POLL_INTERVAL_MS);
+
+      // 別アプリや別タブから戻った瞬間に即同期
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          syncQuestions({ animateNew: true, scrollToLastNew: false });
+        }
+      });
+
+      // フォーム送信時はスプレッドシートへ保存してから最新一覧で描画
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const text = textarea.value.trim();
+        if (!text) return;
+
+        if (submitBtn) submitBtn.disabled = true;
+        formStatus.textContent = '送信中…';
+
+        try {
+          const res = await fetch(GAS_WEB_APP_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ question: text })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+          const result = await res.json();
+          if (!result.ok) throw new Error(result.error || '保存失敗');
+
+          textarea.value = '';
+          formStatus.textContent = '保存して追加しました。';
+          setTimeout(() => {
+            formStatus.textContent = '';
+          }, 3000);
+
+          await syncQuestions({ animateNew: true, scrollToLastNew: true });
+        } catch (err) {
+          console.error(err);
+          formStatus.textContent = '保存に失敗しました。URLや公開設定を確認してください。';
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
