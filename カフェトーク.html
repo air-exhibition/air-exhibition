@@ -115,11 +115,9 @@
 
     .timetable-item {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 11px 0;
+      align-items: flex-start;
+      padding: 16px 0;
       border-bottom: 1px solid #f0eee9;
-      font-size: 13px;
     }
 
     .timetable-item:last-child {
@@ -130,13 +128,40 @@
       font-size: 14.5px;
       font-weight: 400;
       color: #6e6b65;
-      width: 115px;
+      width: 68px;
       flex-shrink: 0;
+      letter-spacing: 0.06em;
+      line-height: 1.5;
+    }
+
+    .event-content {
+      flex-grow: 1;
+    }
+
+    .event-title {
+      font-size: 13.5px;
+      color: #1f1f1f;
+      margin-bottom: 4px;
+      line-height: 1.5;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .event-title-en {
+      font-size: 15.5px;
+      font-weight: 500;
       letter-spacing: 0.06em;
     }
 
-    .event-name {
-      flex-grow: 1;
+    .event-title-divider {
+      color: #d0cdc7;
+      font-weight: 300;
+    }
+
+    .event-title-ja {
+      font-size: 13px;
       color: #1f1f1f;
     }
 
@@ -377,7 +402,7 @@
       <div class="event-info en-serif">
         <span>DEC 19</span>
         <span class="divider">|</span>
-        <span>7:00 PM – 9:00 PM</span>
+        <span>7:00 PM – 8:30 PM</span>
         <span class="divider">|</span>
         <span>cafe156</span>
       </div>
@@ -393,16 +418,64 @@
       <h2 class="section-title en-serif">Timetable</h2>
       <ul class="timetable-list">
         <li class="timetable-item">
-          <span class="time en-serif">19:00 – 19:10</span>
-          <span class="event-name serif">開始の挨拶</span>
+          <span class="time en-serif">19:00</span>
+          <div class="event-content">
+            <div class="event-title">
+              <span class="event-title-en en-serif">Opening</span>
+              <span class="event-title-divider">|</span>
+              <span class="event-title-ja serif">オープニング</span>
+            </div>
+          </div>
         </li>
         <li class="timetable-item">
-          <span class="time en-serif">19:10 – 20:45</span>
-          <span class="event-name serif">写真とカメラのお話</span>
+          <span class="time en-serif">19:05</span>
+          <div class="event-content">
+            <div class="event-title">
+              <span class="event-title-en en-serif">Ice Breaking</span>
+              <span class="event-title-divider">|</span>
+              <span class="event-title-ja serif">自己紹介</span>
+            </div>
+          </div>
         </li>
         <li class="timetable-item">
-          <span class="time en-serif">20:45 – 21:00</span>
-          <span class="event-name serif">終わりの挨拶</span>
+          <span class="time en-serif">19:15</span>
+          <div class="event-content">
+            <div class="event-title">
+              <span class="event-title-en en-serif">Main Talk</span>
+              <span class="event-title-divider">|</span>
+              <span class="event-title-ja serif">展示作品の解説</span>
+            </div>
+          </div>
+        </li>
+        <li class="timetable-item">
+          <span class="time en-serif">19:40</span>
+          <div class="event-content">
+            <div class="event-title">
+              <span class="event-title-en en-serif">Q&amp;A</span>
+              <span class="event-title-divider">|</span>
+              <span class="event-title-ja serif">質疑応答</span>
+            </div>
+          </div>
+        </li>
+        <li class="timetable-item">
+          <span class="time en-serif">20:00</span>
+          <div class="event-content">
+            <div class="event-title">
+              <span class="event-title-en en-serif">Open Talk</span>
+              <span class="event-title-divider">|</span>
+              <span class="event-title-ja serif">全体での対話</span>
+            </div>
+          </div>
+        </li>
+        <li class="timetable-item">
+          <span class="time en-serif">20:20</span>
+          <div class="event-content">
+            <div class="event-title">
+              <span class="event-title-en en-serif">Closing</span>
+              <span class="event-title-divider">|</span>
+              <span class="event-title-ja serif">クロージング</span>
+            </div>
+          </div>
         </li>
       </ul>
     </section>
@@ -616,7 +689,7 @@
           <textarea
             id="user-question"
             class="form-textarea"
-            placeholder="例：初めて買う単焦点レンズのおすすめは？ / 編集ソフトは何を使っていますか？"
+            placeholder="例：カメラ１台とレンズを１本だけ持って旅をするとしたら何を使いますか？"
             required
           ></textarea>
           <div class="form-actions">
